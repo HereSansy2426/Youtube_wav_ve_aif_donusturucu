@@ -1,0 +1,13 @@
+services:
+  soundconvert:
+    build: .
+    container_name: soundconvert
+    ports:
+      - "8080:8080"
+    environment:
+      - FLASK_DEBUG=false
+      - CLEANUP_AFTER=600
+      - RATE_LIMIT=5
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
